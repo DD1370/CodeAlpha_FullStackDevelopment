@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | ItsMyCart</title>
+
+    <link rel="stylesheet" href="styles/styles.css">
+
+    <script src="js/script.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2 class="logo">ItsMyCart<span>.</span></h2>
+
+            <div>
+                <a href="index.html">Home</a>
+                <a href="index.html">Products</a>
+                <a href="cart.html">Cart 🛒</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+
+        <h1>Checkout 🧾</h1>
+
+        <div class="checkout-container">
+
+            <!-- Delivery Details -->
+
+            <section class="checkout-form">
+                <h2>Delivery Information</h2>
+
+                <form id="checkout-form">
+
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name"
+                        placeholder="Enter your name" required>
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                        placeholder="Enter your phone number"
+                        pattern="[0-9]{10}" required>
+
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address"
+                        placeholder="Enter your full address"
+                        required></textarea>
+
+                    <label for="city">City</label>
+                    <input type="text" id="city"
+                        placeholder="Enter your city" required>
+
+                    <label for="pincode">PIN Code</label>
+                    <input type="text" id="pincode"
+                        placeholder="Enter 6-digit PIN code"
+                        pattern="[0-9]{6}" required>
+
+                    <button type="submit" id="place-order-btn">
+                        Place Order
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Order Summary -->
+
+            <section class="checkout-summary">
+                <h2>Your Order</h2>
+
+                <div id="checkout-items"></div>
+
+                <hr>
+
+                <h3>
+                    Total: ₹<span id="checkout-total">0</span>
+                </h3>
+
+            </section>
+
+        </div>
+
+        <div id="order-message"></div>
+
+    </main>
+</body>
+</html>

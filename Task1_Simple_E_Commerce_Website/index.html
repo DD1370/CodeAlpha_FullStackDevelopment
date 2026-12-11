@@ -17,18 +17,33 @@
             <h2 class="logo">ItsMyCart<span>.</span></h2>
 
             <ul class="nav-links">
-                <li><a href="#">Home</a></li>
+                <!--<li><a href="#">Home</a></li>
                 <li><a href="#products">Products</a></li>
                 <li><a href="#">Categories</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="#">Contact</a></li>-->
             </ul>
 
             <div class="nav-actions">
-                <button class="cart-btn">🛒 Cart <span id="cart-count">0</span></button>
+                <a href="cart.html" class="cart-btn">🛒 Cart</a>
                 <button class="login-btn">Login</button>
             </div>
         </nav>
     </header>
+    
+    <div class="search-container">
+    <input
+        type="text"
+        id="search-input"
+        placeholder="🔍 Search for products..."
+    >
+    </div>
+
+    <div class="category-filters">
+    <button class="category-btn active" data-category="all">All Products</button>
+    <button class="category-btn" data-category="electronics">Electronics</button>
+    <button class="category-btn" data-category="fashion">Fashion</button>
+    <button class="category-btn" data-category="accessories">Accessories</button>
+</div>
 
    
     <!-- Products Section -->
@@ -41,45 +56,45 @@
 
         <div class="product-container">
 
-            <div class="product-card">
-                <img src="images/headphones.jpg"
-     alt="Wireless Headphones">
-                <h3>Headphones</h3>
-                <p>₹1,499</p>
-                <button>Add to Cart</button>
-            </div>
+<div class="product-card" data-id="headphones" data-category="electronics">
+    <img src="images/headphones.jpg" alt="Wireless Headphones" >
+    <h3>Headphones</h3>
+    <p>₹1,499</p>
+    <button>Add to Cart</button>
+    <a href="product-details.html?id=headphones" class="details-btn">View Details</a>
+</div>
 
-            <div class="product-card">
-              <img src="images/smartwatch.jpeg"
-     alt="Smart Watch">
-                <h3>Smart Watch</h3>
-                <p>₹2,499</p>
-                <button>Add to Cart</button>
-            </div>
+<div class="product-card" data-id="smartwatch" data-category="electronics">
+    <img src="images/smartwatch.jpeg" alt="Smart Watch">
+    <h3>Smart Watch</h3>
+    <p>₹2,499</p>
+    <button>Add to Cart</button>
+    <a href="product-details.html?id=smartwatch" class="details-btn">View Details</a>
+</div>
 
-            <div class="product-card">
-               <img src="images/sneakers.jpeg"
-     alt="Casual Sneakers">
-                <h3>Sneakers</h3>
-                <p>₹1,999</p>
-                <button>Add to Cart</button>
-            </div>
+<div class="product-card" data-id="sneakers" data-category="fashion">
+    <img src="images/sneakers.jpeg" alt="Casual Sneakers">
+    <h3>Sneakers</h3>
+    <p>₹1,999</p>
+    <button>Add to Cart</button>
+    <a href="product-details.html?id=sneakers" class="details-btn">View Details</a>
+</div>
 
-            <div class="product-card">
-                <img src="images/handbag.jpeg"
-     alt="Stylish Handbag">
-                <h3>Handbag</h3>
-                <p>₹1,299</p>
-                <button>Add to Cart</button>
-            </div>
+<div class="product-card" data-id="handbag" data-category="fashion">
+    <img src="images/handbag.jpeg" alt="Stylish Handbag">
+    <h3>Handbag</h3>
+    <p>₹1,299</p>
+    <button>Add to Cart</button>
+    <a href="product-details.html?id=handbag" class="details-btn">View Details</a>
+</div>
 
-            <div class="product-card">
-                <img src="images/ring.jpg"
-     alt="Stylish Handbag">
-                <h3>Ring</h3>
-                <p>₹299</p>
-                <button>Add to Cart</button>
-            </div>
+<div class="product-card" data-id="ring" data-category="fashion">
+    <img src="images/ring.jpg" alt="Stylish Ring">
+    <h3>Ring</h3>
+    <p>₹299</p>
+    <button>Add to Cart</button>
+    <a href="product-details.html?id=ring" class="details-btn">View Details</a>
+</div>
 
         </div>
     </section>
