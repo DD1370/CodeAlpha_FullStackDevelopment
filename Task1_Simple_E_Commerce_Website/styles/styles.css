@@ -30,6 +30,21 @@ body {
     color: #ff4d8d;
 }
 
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #ff4d8d;
+}
 
 .nav-actions {
     text-decoration: none ;
