@@ -1,0 +1,96 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | ItsMyCart</title>
+
+    <link rel="stylesheet" href="{% static 'store/styles.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ItsMyCart<span>.</span></h2>
+
+            <div>
+                <a href="/products/">Home</a>
+                <a href="/products/">Products</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <h1>My Shopping Cart 🛒</h1>
+
+        <div id="cart-items">
+
+            {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <div class="cart-item-details">
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <div class="quantity-controls">
+
+                            <form method="POST"
+                                  action="{% url 'update_cart' item.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="decrease">
+                                <button type="submit">−</button>
+                            </form>
+
+                            <span>{{ item.quantity }}</span>
+
+                            <form method="POST"
+                                  action="{% url 'update_cart' item.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="increase">
+                                <button type="submit">+</button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        <strong>₹{{ item.subtotal|floatformat:2 }}</strong>
+                    </p>
+
+                </div>
+
+            {% empty %}
+
+                <p>Your cart is empty!</p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <h3>Total: ₹{{ total|floatformat:2 }}</h3>
+
+            <a href="/products/" class="continue-btn">
+                Continue Shopping
+            </a>
+
+            <a href="#" class="checkout-link">
+                Proceed to Checkout
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+

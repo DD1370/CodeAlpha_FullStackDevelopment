@@ -1,0 +1,56 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | ItsMyCart</title>
+
+    <link rel="stylesheet" href="{% static 'store/styles.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ItsMyCart<span>.</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products/">Products</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#" class="cart-btn">🛒 Cart</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="product-details">
+        <div class="product-detail-card">
+
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+            <div class="product-info">
+                <h1>{{ product.name }}</h1>
+                <h2>₹{{ product.price }}</h2>
+
+                <p>{{ product.description }}</p>
+
+                <p><strong>Category:</strong> {{ product.category }}</p>
+                <p><strong>Available Colors:</strong> {{ product.colors }}</p>
+                <p><strong>Stock:</strong> {{ product.stock }}</p>
+
+                <a href="/products/" class="back-products-btn">
+                    Back to Products
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

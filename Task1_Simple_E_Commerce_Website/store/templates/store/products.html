@@ -1,0 +1,113 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ItsMyCart</title>
+
+    <link rel="stylesheet" href="{% static 'store/styles.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ItsMyCart<span>.</span></h2>
+            
+<div class="nav-actions">
+
+    <a href="{% url 'cart' %}" class="cart-btn">🛒 Cart</a>
+
+    {% if user.is_authenticated %}
+
+        <div class="profile-menu">
+
+            <div class="profile-avatar">
+                {{ user.first_name|default:user.username|slice:":1"|upper }}
+            </div>
+
+            <span>{{ user.first_name|default:user.username }}</span>
+
+            <a href="{% url 'logout' %}" class="login-btn">
+                Logout
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <a href="{% url 'login' %}" class="login-btn">
+            Login
+        </a>
+
+    {% endif %}
+
+</div>
+
+        </nav>
+    </header>
+
+    <main>
+        <section id="products">
+
+            
+            <div class="search-container">
+                <input type="text" id="search-input"
+                       placeholder="🔍 Search for products...">
+            </div>
+
+            <div class="category-filters" id="categories">
+                <button class="category-btn active"
+                        data-category="all">All Products</button>
+                <button class="category-btn"
+                        data-category="electronics">Electronics</button>
+                <button class="category-btn"
+                        data-category="fashion">Fashion</button>
+                <button class="category-btn"
+                        data-category="accessories">Accessories</button>
+            </div>
+
+            <div class="product-container">
+
+                {% for product in products %}
+
+                <div class="product-card"
+                     data-category="{{ product.category|lower }}">
+
+                   <img src="{{ product.image.url }}"
+     alt="{{ product.name }}"
+     width="200">
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>₹{{ product.price }}</p>
+                    <p>Available stock: {{ product.stock }}</p>
+
+                    <form method="POST" action="{% url 'add_to_cart' product.id %}">
+    {% csrf_token %}
+    <button type="submit">Add to Cart</button>
+</form>
+
+                   <a href="{% url 'product_detail' product.id %}" class="details-btn">
+    View Details
+</a>
+
+                </div>
+
+                {% empty %}
+
+                <p>No products available.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+    </main>
+
+
+</body>
+</html>
